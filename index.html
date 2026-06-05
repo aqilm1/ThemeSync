@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dark/Light Mode Toggle with Local Storage – a beautiful theme switcher that remembers your preference." />
+  <title>ThemeSync — Dark / Light Mode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">ThemeSync</span>
+      </div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#cards" class="nav-link">Cards</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <!-- Theme Toggle -->
+        <div class="theme-toggle-wrapper" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle dark/light mode" role="button" tabindex="0">
+          <div class="toggle-track">
+            <span class="toggle-icon sun-icon">🌞</span>
+            <span class="toggle-icon moon-icon">🌙</span>
+            <div class="toggle-thumb"></div>
+          </div>
+        </div>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-orb orb-1"></div>
+    <div class="hero-bg-orb orb-2"></div>
+    <div class="hero-bg-orb orb-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Persistent Theme Preference
+      </div>
+      <h1 class="hero-title">
+        Switch Themes <br />
+        <span class="gradient-text">Seamlessly.</span>
+      </h1>
+      <p class="hero-subtitle">
+        A beautiful Dark / Light mode toggle that remembers your preference using
+        <strong>Local Storage</strong>. Fast, smooth, and always on your side.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="hero-toggle-btn">
+          <span class="btn-icon" id="hero-btn-icon">🌙</span>
+          Switch to Dark
+        </button>
+        <button class="btn btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+          Explore Features
+        </button>
+      </div>
+
+      <!-- Storage indicator -->
+      <div class="storage-indicator">
+        <div class="storage-icon">💾</div>
+        <div class="storage-text">
+          <span class="storage-label">Saved Preference</span>
+          <span class="storage-value" id="storage-value">Light Mode</span>
+        </div>
+        <div class="storage-status" id="storage-status">Active</div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="device-mockup">
+        <div class="device-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="device-screen">
+          <div class="screen-nav">
+            <div class="screen-logo"></div>
+            <div class="screen-toggle" id="screen-toggle"></div>
+          </div>
+          <div class="screen-content">
+            <div class="screen-line wide"></div>
+            <div class="screen-line medium"></div>
+            <div class="screen-line short"></div>
+            <div class="screen-cards">
+              <div class="screen-card"></div>
+              <div class="screen-card"></div>
+              <div class="screen-card"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES SECTION ========== -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What's Inside</span>
+        <h2 class="section-title">Built with <span class="gradient-text">Purpose</span></h2>
+        <p class="section-desc">Every detail crafted for the best experience in both modes.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" data-delay="0">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">🎨</div>
+          </div>
+          <h3 class="feature-title">CSS Variables</h3>
+          <p class="feature-desc">Theme tokens defined with <code>:root</code> CSS variables for instant, flicker-free transitions across all elements.</p>
+        </div>
+
+        <div class="feature-card" data-delay="100">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">💾</div>
+          </div>
+          <h3 class="feature-title">Local Storage</h3>
+          <p class="feature-desc">Your preference is saved with <code>localStorage.setItem()</code> and restored on every page load automatically.</p>
+        </div>
+
+        <div class="feature-card" data-delay="200">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">✨</div>
+          </div>
+          <h3 class="feature-title">Smooth Transitions</h3>
+          <p class="feature-desc">All color changes animate with a <code>0.4s ease</code> CSS transition — no jarring flicker or jumps.</p>
+        </div>
+
+        <div class="feature-card" data-delay="300">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">🖥️</div>
+          </div>
+          <h3 class="feature-title">System Detection</h3>
+          <p class="feature-desc">First-visit uses <code>prefers-color-scheme</code> to match your OS setting before any preference is saved.</p>
+        </div>
+
+        <div class="feature-card" data-delay="400">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">♿</div>
+          </div>
+          <h3 class="feature-title">Accessible</h3>
+          <p class="feature-desc">Toggle is keyboard-navigable with proper <code>aria-label</code> and focus states for all users.</p>
+        </div>
+
+        <div class="feature-card" data-delay="500">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon">📱</div>
+          </div>
+          <h3 class="feature-title">Fully Responsive</h3>
+          <p class="feature-desc">Works beautifully on all screen sizes — mobile, tablet, and desktop — in both light and dark mode.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CARDS SECTION ========== -->
+  <section class="cards-section" id="cards">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Preview</span>
+        <h2 class="section-title">Theme in <span class="gradient-text">Action</span></h2>
+        <p class="section-desc">See how UI components adapt beautifully to each mode.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="ui-card">
+          <div class="ui-card-header">
+            <div class="avatar">AQ</div>
+            <div class="user-info">
+              <strong>Aqil Mahmood</strong>
+              <span>Frontend Developer</span>
+            </div>
+            <span class="badge-pill active-badge">Active</span>
+          </div>
+          <p class="ui-card-body">Building beautiful, accessible interfaces with a focus on user experience and clean code.</p>
+          <div class="ui-card-footer">
+            <button class="btn btn-primary btn-sm">Follow</button>
+            <button class="btn btn-secondary btn-sm">Message</button>
+          </div>
+        </div>
+
+        <div class="ui-card stats-card">
+          <h3 class="stats-title">Theme Stats</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value" id="switch-count">0</div>
+              <div class="stat-label">Switches</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="current-theme-display">Light</div>
+              <div class="stat-label">Current</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">✓</div>
+              <div class="stat-label">Saved</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="system-pref">Auto</div>
+              <div class="stat-label">System</div>
+            </div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-label">Storage Status</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-card notification-card">
+          <div class="noti-header">
+            <span class="noti-title">🔔 Notifications</span>
+            <span class="noti-count">3</span>
+          </div>
+          <div class="noti-list">
+            <div class="noti-item">
+              <div class="noti-dot green-dot"></div>
+              <div class="noti-text">
+                <strong>Dark mode</strong> saved to storage
+                <span>Just now</span>
+              </div>
+            </div>
+            <div class="noti-item">
+              <div class="noti-dot blue-dot"></div>
+              <div class="noti-text">
+                <strong>System theme</strong> detected
+                <span>On load</span>
+              </div>
+            </div>
+            <div class="noti-item">
+              <div class="noti-dot purple-dot"></div>
+              <div class="noti-text">
+                <strong>Preference</strong> restored from storage
+                <span>On reload</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <span class="section-tag">How It Works</span>
+          <h2 class="section-title">Behind the <span class="gradient-text">Toggle</span></h2>
+          <p>When you click the toggle button, JavaScript adds or removes a <code>dark-mode</code> class on the <code>&lt;html&gt;</code> element. CSS variables instantly redefine all colors across the page.</p>
+          <p>Your preference is immediately saved with <code>localStorage.setItem("theme", "dark")</code>. On the next visit, the script reads this before the page renders, applying your choice with no flash.</p>
+          <div class="code-snippet">
+            <div class="code-header">
+              <span class="code-title">script.js</span>
+              <span class="code-lang">JavaScript</span>
+            </div>
+            <pre><code><span class="c-keyword">const</span> saved = localStorage.<span class="c-fn">getItem</span>(<span class="c-str">"theme"</span>);
+<span class="c-keyword">const</span> system = window.matchMedia(
+  <span class="c-str">"(prefers-color-scheme: dark)"</span>
+).matches ? <span class="c-str">"dark"</span> : <span class="c-str">"light"</span>;
+
+document.documentElement.<span class="c-fn">setAttribute</span>(
+  <span class="c-str">"data-theme"</span>, saved || system
+);</code></pre>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="flow-diagram">
+            <div class="flow-step">
+              <div class="flow-icon">🖱️</div>
+              <div class="flow-label">User Clicks Toggle</div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-icon">🏷️</div>
+              <div class="flow-label">data-theme Attribute Set</div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-icon">🎨</div>
+              <div class="flow-label">CSS Variables Swap</div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-icon">💾</div>
+              <div class="flow-label">localStorage Saved</div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step highlight-step">
+              <div class="flow-icon">✅</div>
+              <div class="flow-label">Restored on Reload</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span>⚡</span> ThemeSync
+        </div>
+        <p class="footer-text">Built with HTML, CSS &amp; Vanilla JavaScript · Task 4</p>
+        <div class="footer-theme-mini">
+          <span>Current: </span>
+          <strong id="footer-theme-name">Light Mode 🌞</strong>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toast-icon">🌙</span>
+    <span class="toast-msg" id="toast-msg">Dark mode saved!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
